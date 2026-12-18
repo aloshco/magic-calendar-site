@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support - Magic Calendar: AI Planner</title>
+<meta name="description" content="Answers about what Magic Calendar: AI Planner sends to the AI service, how to erase your data, and which permissions it asks for.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Magic Calendar: AI Planner</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="./">Home</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="support.html" aria-current="page">Support</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<h1>Support</h1>
+<p class="lead">Answers to common questions about Magic Calendar: AI Planner, and how to contact the developer.</p>
+
+<h2>Questions and answers</h2>
+
+<details>
+<summary>What does the app send to the AI, and when?</summary>
+<div>
+<p>Nothing is sent until you use a sentence feature ("say a sentence and it becomes a task" or "tell it what happened") <strong>and</strong> you have tapped "Allow" on the app's consent screen. If you tap "Not now", nothing is sent, and you can still add tasks by typing or dragging.</p>
+<p>When you confirm a sentence, the app sends the sentence as text and the name of today's weekday (for example "Thursday") to the developer's server. The server passes them to Claude, an AI service made by Anthropic, which turns the sentence into a task. The app sends the sentence when you tap send, not while you type.</p>
+<p>For "tell it what happened" only, the title, kind and time of each event on the days you are viewing are sent as well, so the AI can tell which event you mean. Event titles can be personal.</p>
+<p>The app does not send your other tasks, your hobbies, your name, your contacts, your location or any audio recording. It also sends a language and region code (for example "en_US") and an anonymous install ID to the developer's server. Neither is passed on to the AI service. The server uses the install ID only to count requests for a weekly allowance and per-minute limits.</p>
+<p>The developer's server does not store or log your sentences, event titles or the AI's answers. The AI service, Claude by Anthropic, says that by default it does not use API inputs and outputs to train its models and that it deletes them within 30 days. It says it can keep data longer where the law requires it, or where a request is flagged as a possible breach of its usage policy (up to 2 years). These are Anthropic's statements. Details and links are in the <a href="privacy.html#anthropic">privacy policy</a>.</p>
+</div>
+</details>
+
+<details>
+<summary>How do I turn AI off or withdraw my consent?</summary>
+<div>
+<p>If you tap "Not now" on the consent screen, nothing is sent and the rest of the app keeps working.</p>
+<p>Open <strong>You &rarr; The assistant &rarr; Withdraw consent</strong>. From then on the app sends nothing to the AI service, and the rest of the app keeps working. If you want to use the assistant again, the app asks for your consent again.</p>
+<p>Withdrawing does not recall a sentence you already sent. Anthropic's own retention (see above) still applies to it.</p>
+<p>The app has no account. The developer's server does not keep your sentences, so there is nothing of that kind to delete there.</p>
+</div>
+</details>
+
+<details>
+<summary>How do I erase all my data?</summary>
+<div>
+<p>Open the You tab and choose "Erase all my data". The app asks you to confirm, because this cannot be undone. Deleting the app does the same. Your tasks, events, priority tags, protected time, settings, hobbies and undo history are stored only on your device. There is no account to close.</p>
+<p>The app's data follows your iPhone's normal device backup settings: the app does not exclude it from backups, so it is included if you back up your iPhone (for example with iCloud Backup).</p>
+<p>The developer's server does not store your sentences. It keeps counters for your anonymous install ID, and for a hashed form of your network address, to apply the usage limits. The counters are deleted automatically, after one minute to one week depending on the counter (see the table in the <a href="privacy.html#install-id">privacy policy</a>). You get a new ID if you delete and reinstall the app. For any other request, <a href="#contact">contact the developer</a>.</p>
+</div>
+</details>
+
+<details>
+<summary>Is my data used to train the AI?</summary>
+<div>
+<p>The developer does not use your sentences for anything except turning them into a task. Anthropic says it does not use inputs and outputs from its commercial API to train its models by default. It names two exceptions: feedback you explicitly report to it, and data you choose to let it use. The app has no way to send such feedback, and the developer has not opted in. Anthropic can change its terms; see the links in the <a href="privacy.html#anthropic">privacy policy</a>.</p>
+</div>
+</details>
+
+<details>
+<summary>Which permissions does the app ask for, and why?</summary>
+<div>
+<p>The app asks only when you first use the feature that needs a permission, not at launch. The app keeps working if you refuse. Two permissions are about voice. They are separate from the AI consent.</p>
+<ul>
+<li><strong>Microphone:</strong> to hear the sentence you say. It is asked the first time you use voice input. It does not depend on the AI consent.</li>
+<li><strong>Speech recognition:</strong> to turn your spoken sentence into text. This happens on your device, and the audio is not sent anywhere. It also does not depend on the AI consent.</li>
+<li><strong>AI consent (not an iPhone permission):</strong> a screen in the app. It decides whether the text of a sentence may be sent to the AI service. Speaking a sentence does not send it. The text is sent only if you have allowed AI and you confirm.</li>
+</ul>
+<p>This version does not read your iPhone's calendars and sends no notifications, so it asks for neither. You can change any permission later in iPhone Settings.</p>
+</div>
+</details>
+
+<details>
+<summary>Does the app read my iPhone calendar?</summary>
+<div>
+<p>No. This version does not read your iPhone's calendars, and it never writes to them. The events you see are the ones you made in the app.</p>
+</div>
+</details>
+
+<details>
+<summary>Does the app send reminders?</summary>
+<div>
+<p>No. This version sends no notifications and does not ask for permission to.</p>
+</div>
+</details>
+
+<details>
+<summary>Do I need an account?</summary>
+<div>
+<p>No. There is no account and no sign-in. The app has no analytics and no tracking in this version.</p>
+</div>
+</details>
+
+<h2 id="choices">Your choices</h2>
+<ul>
+<li>Say "Not now" on the AI consent screen, and nothing is sent.</li>
+<li>Withdraw consent any time: You &rarr; The assistant &rarr; Withdraw consent.</li>
+<li>Erase everything on your device: You tab, "Erase all my data".</li>
+<li>Ask a privacy question or make a request: write to mohammad.sami.apps@gmail.com. People in the EU and UK: see <a href="privacy.html#eu-uk">the section for you</a> in the privacy policy.</li>
+</ul>
+
+<h2 id="contact">Contact</h2>
+<p class="contact">Email mohammad.sami.apps@gmail.com for help, or for any privacy request. Include your iPhone model and iOS version, and what you were doing when the problem happened. Do not include sentences or events you consider private.</p>
+<p>See also the <a href="privacy.html">privacy policy</a>.</p>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<ul>
+<li><a href="privacy.html">Read the privacy policy</a></li>
+<li><a href="support.html">Get support</a></li>
+</ul>
+<p>Magic Calendar: AI Planner, by Mohammad Sami. English only.</p>
+</div>
+</footer>
+</body>
+</html>
