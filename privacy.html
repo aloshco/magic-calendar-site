@@ -30,7 +30,7 @@
 <p><strong>App:</strong> Magic Calendar: AI Planner (the "app")</p>
 <p><strong>Developer:</strong> Mohammad Sami</p>
 <p><strong>Contact:</strong> mohammad.sami.apps@gmail.com</p>
-<p><strong>Effective:</strong> 18 December 2026</p>
+<p><strong>Effective:</strong> 20 December 2026</p>
 </div>
 
 <nav class="toc" aria-label="On this page">
@@ -58,9 +58,10 @@
 <li>There is no account and no sign-in. Your tasks, events, settings and hobbies are stored on your device.</li>
 <li>The planner (Today, week planning, editing, time ranges and public holidays) runs on your device and sends nothing anywhere.</li>
 <li>The AI assistant is optional. It runs only after you allow it on the app's consent screen. When you use it, the sentence you typed or said (as text) and today's weekday name are sent over the internet to a server run by the developer. That server passes them to an AI service (Claude, made by Anthropic) so it can turn the sentence into a task. You can withdraw your consent at any time in You &rarr; The assistant &rarr; Withdraw consent.</li>
-<li>For "tell it what happened" only, the title, kind and time of each event on the days you are viewing are sent as well, so the AI can tell which event you mean. Event titles can be personal, so this is stated here plainly.</li>
+<li>For "tell it what happened" only, the title, kind and time of each of your own events on the days you are viewing are sent as well, so the AI can tell which event you mean. Event titles can be personal, so this is stated here plainly. Events from your iPhone calendars are never included.</li>
 <li>Speech is turned into text on your device. Audio is not sent anywhere.</li>
-<li>This version does not read your iPhone's calendars and sends no notifications.</li>
+<li>The app reads your iPhone's calendars only if you turn that on. It reads them to show your events, to plan around them and, if you turn that on, to remind you about them. It never changes them. The titles of your calendar events are never sent to the assistant, and only your own events are included in "tell it what happened" requests.</li>
+<li>Reminders are local notifications: they are scheduled on your device and nothing about them is sent to a server.</li>
 <li>There is no analytics and no tracking in this version.</li>
 </ul>
 
@@ -84,11 +85,11 @@
 <li>the sentence you typed or said (as text), and</li>
 <li>the name of today's weekday (for example "Thursday"), so that words such as "next week" make sense.</li>
 </ul>
-<p>For "tell it what happened" only, the title, kind and time of each event on the days you are viewing are sent as well. The app lists at most 60 events in one request.</p>
+<p>For "tell it what happened" only, the title, kind and time of each of your own events on the days you are viewing are sent as well. Events from your iPhone calendars are never included. The app lists at most 60 events in one request.</p>
 <p><strong>What is not sent:</strong> your other tasks, your hobbies, your name, your contacts, your location, or any audio recording. The app also sends a language and region code (for example "en_US") to the developer's server. It stays on that server and is not passed on to the AI service.</p>
 <p><strong>Who receives it:</strong></p>
 <ol>
-<li>The developer's small server (a "proxy"). It receives the sentence, the weekday, the language code and an anonymous install ID (see below). It forwards only the sentence and the weekday (and, for "tell it what happened", the day's events as titles, kinds and times) to the AI service and returns the result to the app. The server runs on Cloudflare, Inc. (Cloudflare Workers) on its global network, so your request passes through Cloudflare's network.</li>
+<li>The developer's small server (a "proxy"). It receives the sentence, the weekday, the language code and an anonymous install ID (see below). It forwards only the sentence and the weekday (and, for "tell it what happened", the titles, kinds and times of your own events on the days you are viewing, never events from your iPhone calendars) to the AI service and returns the result to the app. The server runs on Cloudflare, Inc. (Cloudflare Workers) on its global network, so your request passes through Cloudflare's network.</li>
 <li>Anthropic, PBC, the maker of Claude. It processes the request through its API and sends the result back.</li>
 </ol>
 <p><strong>What the developer's server records:</strong> the server does not store your sentences, event titles or times, or the AI's output. Its own log lines hold only counts, durations, status codes and token usage (how much text was processed). They do not hold your install ID or your IP address. To apply its limits, the server keeps a few counters, described in section 2. Cloudflare's own request logs are described in the retention table in section 2.</p>
@@ -113,7 +114,7 @@
 <li>request counters for each network address, per minute. Only a shortened, hashed form of the address is stored, never the address itself;</li>
 <li>one overall daily counter for the whole service.</li>
 </ul>
-<p>This version of the app does not send a device check.</p>
+<p>The server also checks, with Apple's App Attest, that a request comes from the genuine app on a genuine Apple device. For that it stores a key identifier and public key made by your device, the install ID it belongs to, a counter that only goes up, and the date it was created. It stores a short-lived one-time challenge as well.</p>
 <p>How long the server keeps each item:</p>
 <div class="table-scroll" role="region" aria-label="Server retention table" tabindex="0">
 <table>
@@ -126,6 +127,8 @@
 <tr><td>Per-minute counter for a hashed, shortened network address</td><td>Burst limit, abuse control</td><td>One minute, then deleted automatically within a few minutes</td></tr>
 <tr><td>Daily counter for the whole service (no personal data)</td><td>Spending ceiling</td><td>Until the end of the UTC day</td></tr>
 <tr><td>Server log lines (status, duration, counts, token usage; no text, no install ID, no address)</td><td>Run and fix the service</td><td>At most 7 days (the longest Cloudflare keeps such logs).</td></tr>
+<tr><td>App Attest one-time challenge (with your install ID)</td><td>Check the genuine app</td><td>Deleted when used, or after 5 minutes</td></tr>
+<tr><td>App Attest key record (key identifier, public key, install ID, counter, date created)</td><td>Check the genuine app</td><td>Deleted after 180 days without use.</td></tr>
 <tr><td>Cloudflare database recovery copy of the rows above</td><td>Cloudflare's own safety net</td><td>Cloudflare says it can restore a Durable Object database to any point in the past 30 days, so a deleted row may be recoverable for up to that time (<a href="https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/" rel="noopener noreferrer">Cloudflare documentation</a>, read 2026-12-18).</td></tr>
 </tbody>
 </table>
@@ -141,10 +144,11 @@
 <p>Speaking and AI are separate. The microphone and speech permissions are about hearing you. The AI consent is about sending text to the AI service. After speech becomes text, that text is sent as a sentence (section 1) only if you have allowed AI.</p>
 
 <h2 id="calendar">Calendar access</h2>
-<p>This version does not read your iPhone's calendars. It does not ask for calendar access and it does not write to any calendar. The events you see in the app are the ones you created in the app.</p>
+<p>If you turn on "Show my iPhone calendars" (You &rarr; Calendars), the app asks for permission and then reads the events in the calendars you choose. It reads them to show them on your timeline, to plan around them and, if you turn on "Remind me about these too", to remind you about them. It never creates, changes or deletes events in any calendar.</p>
+<p>Calendar events are read and used on your device only. They are not sent to the developer, to Anthropic or to anyone else. The titles of your calendar events are never sent to the assistant, and only your own events are included in "tell it what happened" requests. You can withdraw this access in iPhone Settings &rarr; Privacy &amp; Security &rarr; Calendars. The app keeps working without it.</p>
 
 <h2 id="notifications">Notifications</h2>
-<p>This version sends no notifications. It sets no reminders and does not ask for notification permission.</p>
+<p>If you allow notifications, the app schedules reminders on your device. They are local notifications only: they are made and scheduled on your device, and nothing about them is sent to a server. There is no push service. The buttons on a reminder ("Done" and "In 10 minutes") work on your device too.</p>
 
 <h2 id="not-do">What the app does not do</h2>
 <ul>
@@ -164,9 +168,10 @@
 </thead>
 <tbody>
 <tr><td>Tasks, events, settings, hobbies</td><td>Your device</td><td>Until you erase them or delete the app</td></tr>
-<tr><td>Sentence and weekday (as text); for "tell it what happened" also the day's events' titles, kinds and times</td><td>Developer's server, in transit</td><td>Not stored or logged by the developer's server</td></tr>
+<tr><td>Sentence and weekday (as text); for "tell it what happened" also the titles, kinds and times of your own events on the days you are viewing</td><td>Developer's server, in transit</td><td>Not stored or logged by the developer's server</td></tr>
 <tr><td>Sentence and AI result</td><td>Anthropic</td><td>Per Anthropic's published terms: deleted within 30 days by default, longer only in the cases described in section 1</td></tr>
-<tr><td>Anonymous install ID and request counters; hashed network address and per-minute counters</td><td>Developer's server</td><td>From one minute to one week, see the table in section 2</td></tr>
+<tr><td>Anonymous install ID and request counters; hashed network address and per-minute counters; App Attest challenges</td><td>Developer's server</td><td>From one minute to one week, see the table in section 2</td></tr>
+<tr><td>App Attest key record</td><td>Developer's server</td><td>180 days without use</td></tr>
 <tr><td>Counts, durations, status, token usage (no text, no install ID, no address)</td><td>Server logs</td><td>At most 7 days</td></tr>
 </tbody>
 </table>
@@ -198,7 +203,7 @@
 </ul>
 
 <h2 id="security">Security</h2>
-<p>Requests between the app and the developer's server, and from the server to Anthropic, use encrypted connections (HTTPS). The API key for the AI service is held only on the server, never in the app. The server limits how much one installation, one network address and the whole service can use. Limits do not stop a person who uses the real app normally from using their full allowance. This version of the app does not send a device check.</p>
+<p>Requests between the app and the developer's server, and from the server to Anthropic, use encrypted connections (HTTPS). The API key for the AI service is held only on the server, never in the app. The server limits how much one installation, one network address and the whole service can use. Limits do not stop a person who uses the real app normally from using their full allowance. The server uses Apple App Attest to check that requests come from the genuine app.</p>
 
 <h2 id="transfers">International transfers</h2>
 <p>The developer's server host (Cloudflare) and Anthropic may process data in countries other than yours, including the United States. Anthropic says that, by default, traffic may be routed to select countries in the US, Europe, Asia and Australia, and that data is stored in the US (see section 1). Cloudflare runs the developer's server on its global network. Anthropic stores data in the United States.</p>
